@@ -6,11 +6,15 @@
     $isGood = $direction === 'up' ? $goodWhenUp : ! $goodWhenUp;
 
     if ($direction === 'flat') {
-        $classes = 'bg-gray-100 text-gray-600';
+        $classes = 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300';
     } elseif ($isNew) {
-        $classes = $goodWhenUp ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700';
+        $classes = $goodWhenUp
+            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+            : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300';
     } else {
-        $classes = $isGood ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700';
+        $classes = $isGood
+            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+            : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300';
     }
 @endphp
 

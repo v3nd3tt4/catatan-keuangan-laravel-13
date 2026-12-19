@@ -2,8 +2,8 @@
 
 <a href="{{ $href }}"
    @if ($active) aria-current="page" @endif
-   class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition duration-150 {{ $active ? 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-    <svg class="h-5 w-5 shrink-0 transition {{ $active ? 'text-indigo-600' : 'text-gray-400 group-hover:text-gray-600' }}"
+   class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition duration-150 {{ $active ? 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white' }}">
+    <svg class="h-5 w-5 shrink-0 transition {{ $active ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300' }}"
          fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
         @switch($icon)
             @case('dashboard')

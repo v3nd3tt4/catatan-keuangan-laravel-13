@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight">
             {{ __('Dashboard') }}
         </h2>
     </x-slot>
@@ -76,61 +76,61 @@
             <!-- Stats Grid -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                 <!-- Month Income -->
-                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-green-500">
+                <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-green-500">
                     <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Pemasukan (Bulan Ini)</div>
+                        <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Pemasukan (Bulan Ini)</div>
                         <x-comparison-badge :comparison="$monthComparison['income']" />
                     </div>
-                    <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 truncate">Rp {{ number_format($monthIncome, 0, ',', '.') }}</div>
-                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthIncome, 0, ',', '.') }}</p>
+                    <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 dark:text-white truncate">Rp {{ number_format($monthIncome, 0, ',', '.') }}</div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400 dark:text-gray-500">Bulan lalu: Rp {{ number_format($previousMonthIncome, 0, ',', '.') }}</p>
                 </div>
 
                 <!-- Month Expense -->
-                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-red-500">
+                <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-red-500">
                     <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Pengeluaran (Bulan Ini)</div>
+                        <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Pengeluaran (Bulan Ini)</div>
                         <x-comparison-badge :comparison="$monthComparison['expense']" :good-when-up="false" />
                     </div>
-                    <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 truncate">Rp {{ number_format($monthExpense, 0, ',', '.') }}</div>
-                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthExpense, 0, ',', '.') }}</p>
+                    <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 dark:text-white truncate">Rp {{ number_format($monthExpense, 0, ',', '.') }}</div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400 dark:text-gray-500">Bulan lalu: Rp {{ number_format($previousMonthExpense, 0, ',', '.') }}</p>
                 </div>
 
                 <!-- Month Balance -->
-                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 {{ $monthBalance >= 0 ? 'border-blue-500' : 'border-orange-500' }}">
+                <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border-t-4 {{ $monthBalance >= 0 ? 'border-blue-500' : 'border-orange-500' }}">
                     <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Saldo (Bulan Ini)</div>
+                        <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Saldo (Bulan Ini)</div>
                         <x-comparison-badge :comparison="$monthComparison['balance']" />
                     </div>
-                    <div class="mt-2 text-lg sm:text-2xl font-bold {{ $monthBalance >= 0 ? 'text-green-600' : 'text-red-600' }} truncate">
+                    <div class="mt-2 text-lg sm:text-2xl font-bold {{ $monthBalance >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400' }} truncate">
                         {{ $monthBalance >= 0 ? '+' : '-' }} &nbsp;
                         Rp {{ number_format(abs($monthBalance), 0, ',', '.') }}
                     </div>
-                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthBalance, 0, ',', '.') }}</p>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400 dark:text-gray-500">Bulan lalu: Rp {{ number_format($previousMonthBalance, 0, ',', '.') }}</p>
                 </div>
 
                 <!-- Today Expense -->
-                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-indigo-500">
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Pengeluaran Hari Ini</div>
-                    <div class="mt-2 text-lg sm:text-2xl font-bold text-red-600 truncate">
+                <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-indigo-500">
+                    <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Pengeluaran Hari Ini</div>
+                    <div class="mt-2 text-lg sm:text-2xl font-bold text-red-600 dark:text-red-400 truncate">
                         {{ $todayTransactions >= 0 ? '-' : '+' }} &nbsp;
                         Rp {{ number_format(abs($todayTransactions), 0, ',', '.') }}
                     </div>
-                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Akumulasi hari ini</p>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400 dark:text-gray-500">Akumulasi hari ini</p>
                 </div>
             </div>
 
             <!-- Cashflow Chart -->
-            <div id="grafik" class="bg-white rounded-xl shadow-sm p-5 sm:p-6">
+            <div id="grafik" class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-xl shadow-sm p-5 sm:p-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h3 class="text-lg font-semibold text-gray-900">Arus Kas</h3>
-                        <p class="mt-0.5 text-sm text-gray-500">{{ $periodLabel }} · perbandingan pemasukan dan pengeluaran</p>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Arus Kas</h3>
+                        <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{{ $periodLabel }} · perbandingan pemasukan dan pengeluaran</p>
                     </div>
 
-                    <div class="inline-flex self-start rounded-xl bg-gray-100 p-1 sm:self-auto">
+                    <div class="inline-flex self-start rounded-xl bg-gray-100 dark:bg-gray-800 p-1 sm:self-auto">
                         @foreach (['week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun'] as $key => $label)
                             <a href="{{ route('dashboard', ['period' => $key]) }}#grafik"
-                               class="rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $period === $key ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-800' }}">
+                               class="rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $period === $key ? 'bg-white text-indigo-700 shadow-sm dark:bg-gray-700 dark:text-indigo-300' : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100' }}">
                                 {{ $label }}
                             </a>
                         @endforeach
@@ -138,27 +138,27 @@
                 </div>
 
                 <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-                    <span class="inline-flex items-center gap-2 text-gray-600">
+                    <span class="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
                         Pemasukan
-                        <strong class="font-semibold text-emerald-600">Rp {{ number_format($periodSummary['income'], 0, ',', '.') }}</strong>
+                        <strong class="font-semibold text-emerald-600 dark:text-emerald-400">Rp {{ number_format($periodSummary['income'], 0, ',', '.') }}</strong>
                     </span>
-                    <span class="inline-flex items-center gap-2 text-gray-600">
+                    <span class="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
                         Pengeluaran
-                        <strong class="font-semibold text-rose-600">Rp {{ number_format($periodSummary['expense'], 0, ',', '.') }}</strong>
+                        <strong class="font-semibold text-rose-600 dark:text-rose-400">Rp {{ number_format($periodSummary['expense'], 0, ',', '.') }}</strong>
                     </span>
                 </div>
 
                 @if ($periodSummary['income'] == 0 && $periodSummary['expense'] == 0)
-                    <div class="mt-6 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-10 text-center text-sm text-gray-500">
+                    <div class="mt-6 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-10 text-center text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-400">
                         Belum ada transaksi pada {{ strtolower($periodLabel) }}.
                     </div>
                 @else
                     <div class="relative mt-6">
                         <div class="pointer-events-none absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between" aria-hidden="true">
                             @for ($line = 0; $line < 5; $line++)
-                                <div class="border-t border-dashed border-gray-100"></div>
+                                <div class="border-t border-dashed border-gray-100 dark:border-gray-800"></div>
                             @endfor
                         </div>
 
@@ -179,7 +179,7 @@
                                         <div class="w-full max-w-[8px] rounded-t bg-rose-500/85 transition-all duration-300 hover:bg-rose-500 sm:max-w-[10px]"
                                              style="height: {{ $expenseHeight }}px"></div>
                                     </div>
-                                    <span class="h-4 text-[10px] font-medium text-gray-400">{{ $label }}</span>
+                                    <span class="h-4 text-[10px] font-medium text-gray-400 dark:text-gray-500">{{ $label }}</span>
                                 </div>
                             @endforeach
                         </div>
@@ -190,95 +190,95 @@
             <!-- Charts and Recent Transactions -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Quick Actions -->
-                <div class="bg-white rounded-lg shadow-sm p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Aksi Cepat</h3>
+                <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aksi Cepat</h3>
                     <div class="space-y-3">
                         <a href="{{ route('transactions.create') }}" class="block w-full px-4 py-3 bg-indigo-600 text-white rounded-lg text-center font-medium hover:bg-indigo-700 transition">
                             + Tambah Transaksi
                         </a>
-                        <a href="{{ route('categories.create') }}" class="block w-full px-4 py-3 border-2 border-indigo-600 text-indigo-600 rounded-lg text-center font-medium hover:bg-indigo-50 transition">
+                        <a href="{{ route('categories.create') }}" class="block w-full px-4 py-3 border-2 border-indigo-600 text-indigo-600 rounded-lg text-center font-medium hover:bg-indigo-50 transition dark:text-indigo-400 dark:hover:bg-indigo-500/10">
                             + Tambah Kategori
                         </a>
-                        <a href="{{ route('categories.index') }}" class="block w-full px-4 py-3 border-2 border-gray-200 text-gray-700 rounded-lg text-center font-medium hover:bg-gray-50 transition">
+                        <a href="{{ route('categories.index') }}" class="block w-full px-4 py-3 border-2 border-gray-200 text-gray-700 rounded-lg text-center font-medium hover:bg-gray-50 transition dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
                             ⚙️ Kelola Kategori
                         </a>
-                        <a href="{{ route('report.index') }}" class="block w-full px-4 py-3 border-2 border-gray-200 text-gray-700 rounded-lg text-center font-medium hover:bg-gray-50 transition">
+                        <a href="{{ route('report.index') }}" class="block w-full px-4 py-3 border-2 border-gray-200 text-gray-700 rounded-lg text-center font-medium hover:bg-gray-50 transition dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
                             📊 Lihat Laporan
                         </a>
                     </div>
                 </div>
 
                 <!-- Top Categories -->
-                <div class="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
+                <div class="lg:col-span-2 bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-lg shadow-sm p-6">
                     <div class="flex items-center justify-between mb-6">
-                        <h3 class="text-lg font-semibold text-gray-900">Kategori Terbanyak</h3>
-                        <a href="{{ route('report.by-category') }}" class="text-sm text-indigo-600 hover:text-indigo-900">Lihat Semua →</a>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Kategori Terbanyak</h3>
+                        <a href="{{ route('report.by-category') }}" class="text-sm text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">Lihat Semua →</a>
                     </div>
                     <div class="space-y-4">
                         @forelse($topCategories as $category)
-                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition dark:bg-gray-800/60 dark:hover:bg-gray-800">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-3 h-3 rounded-full" style="background-color: {{ $category['color'] }}"></div>
                                     <div>
-                                        <div class="text-sm font-medium text-gray-900">{{ $category['name'] }}</div>
-                                        <div class="text-xs text-gray-500">{{ $category['count'] }} transaksi</div>
+                                        <div class="text-sm font-medium text-gray-900 dark:text-white">{{ $category['name'] }}</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">{{ $category['count'] }} transaksi</div>
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-sm font-semibold text-gray-900">Rp {{ number_format($category['total'], 0, ',', '.') }}</div>
+                                    <div class="text-sm font-semibold text-gray-900 dark:text-white">Rp {{ number_format($category['total'], 0, ',', '.') }}</div>
                                     <div class="mt-1 flex items-center justify-end space-x-2">
-                                        <span class="inline-block px-2 py-1 text-xs font-medium rounded {{ $category['type'] === 'income' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
+                                        <span class="inline-block px-2 py-1 text-xs font-medium rounded {{ $category['type'] === 'income' ? 'bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' }}">
                                             {{ $category['type'] === 'income' ? 'Masuk' : 'Keluar' }}
                                         </span>
-                                        <a href="{{ route('categories.edit', $category['id']) }}" class="text-indigo-600 hover:text-indigo-900 text-xs font-medium">Edit</a>
+                                        <a href="{{ route('categories.edit', $category['id']) }}" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 text-xs font-medium">Edit</a>
                                         <form method="POST" action="{{ route('categories.destroy', $category['id']) }}" class="inline" onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900 text-xs font-medium bg-transparent border-0 p-0">Hapus</button>
+                                            <button type="submit" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 text-xs font-medium bg-transparent border-0 p-0">Hapus</button>
                                         </form>
                                     </div>
                                 </div>
                             </div>
                         @empty
-                            <div class="text-center py-8 text-gray-500">Belum ada kategori</div>
+                            <div class="text-center py-8 text-gray-500 dark:text-gray-400">Belum ada kategori</div>
                         @endforelse <!-- ✔️ SUDAH DIPERBAIKI -->
                     </div>
                 </div>
             </div>
 
             <!-- Recent Transactions -->
-            <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-gray-800 rounded-lg shadow-sm p-6">
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-lg font-semibold text-gray-900">Transaksi Terbaru</h3>
-                    <a href="{{ route('transactions.index') }}" class="text-sm text-indigo-600 hover:text-indigo-900">Lihat Semua →</a>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Transaksi Terbaru</h3>
+                    <a href="{{ route('transactions.index') }}" class="text-sm text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">Lihat Semua →</a>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full">
                         <thead>
-                            <tr class="border-b border-gray-200">
-                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900">Tanggal</th>
-                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900">Kategori</th>
-                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900">Keterangan</th>
-                                <th class="text-right py-3 px-4 text-sm font-semibold text-gray-900">Jumlah</th>
+                            <tr class="border-b border-gray-200 dark:border-gray-700">
+                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900 dark:text-gray-100">Tanggal</th>
+                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900 dark:text-gray-100">Kategori</th>
+                                <th class="text-left py-3 px-4 text-sm font-semibold text-gray-900 dark:text-gray-100">Keterangan</th>
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-gray-900 dark:text-gray-100">Jumlah</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($recentTransactions as $transaction)
-                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
-                                    <td class="py-3 px-4 text-sm text-gray-600">{{ $transaction->date->format('d M Y') }}</td>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition dark:border-gray-800 dark:hover:bg-gray-800/50">
+                                    <td class="py-3 px-4 text-sm text-gray-600 dark:text-gray-300">{{ $transaction->date->format('d M Y') }}</td>
                                     <td class="py-3 px-4 text-sm">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" style="background-color: {{ $transaction->category->color }}20; color: {{ $transaction->category->color }}">
                                             {{ $transaction->category->name }}
                                         </span>
                                     </td>
-                                    <td class="py-3 px-4 text-sm text-gray-600">{{ $transaction->description ?? '-' }}</td>
-                                    <td class="py-3 px-4 text-sm font-semibold text-right {{ $transaction->type === 'income' ? 'text-green-600' : 'text-red-600' }}">
+                                    <td class="py-3 px-4 text-sm text-gray-600 dark:text-gray-300">{{ $transaction->description ?? '-' }}</td>
+                                    <td class="py-3 px-4 text-sm font-semibold text-right {{ $transaction->type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400' }}">
                                         {{ $transaction->type === 'income' ? '+' : '-' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="py-8 px-4 text-center text-gray-500">Belum ada transaksi</td>
+                                    <td colspan="4" class="py-8 px-4 text-center text-gray-500 dark:text-gray-400">Belum ada transaksi</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    html.dark {
+        color-scheme: dark;
+    }
+
+    .dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not(.border-red-500),
+    .dark select:not(.border-red-500),
+    .dark textarea:not(.border-red-500) {
+        background-color: #111827;
+        color: #f3f4f6;
+        border-color: #4b5563;
+    }
+
+    .dark input::placeholder,
+    .dark textarea::placeholder {
+        color: #6b7280;
+    }
+
+    .dark select option {
+        background-color: #111827;
+        color: #f3f4f6;
+    }
+
+    .dark input[type='checkbox'],
+    .dark input[type='radio'] {
+        background-color: #111827;
+        border-color: #4b5563;
+    }
+}
+
 [x-cloak] {
     display: none !important;
 }
