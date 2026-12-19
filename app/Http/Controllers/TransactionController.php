@@ -106,6 +106,24 @@ class TransactionController extends Controller
         }
 
         $transaction->delete();
-        return redirect()->route('transactions.index')->with('success', 'Transaksi berhasil dihapus');
+        return redirect()->route('transactions.index')
+            ->with('success', 'Transaksi berhasil dihapus')
+            ->with('undo_url', route('transactions.restore', $transaction->id));
+    }
+
+    public function restore($id)
+    {
+        $transaction = Transaction::withTrashed()->findOrFail($id);
+
+        if ($transaction->user_id != auth()->id()) {
+            abort(403);
+        }
+
+        if ($transaction->trashed()) {
+            $transaction->restore();
+            return redirect()->route('transactions.index')->with('success', 'Transaksi berhasil dikembalikan');
+        }
+
+        return redirect()->route('transactions.index')->with('success', 'Transaksi sudah aktif');
     }
 }

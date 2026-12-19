@@ -76,34 +76,115 @@
             <!-- Stats Grid -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                 <!-- Month Income -->
-                <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 border-t-4 border-green-500">
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Pemasukan (Bulan Ini)</div>
+                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-green-500">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Pemasukan (Bulan Ini)</div>
+                        <x-comparison-badge :comparison="$monthComparison['income']" />
+                    </div>
                     <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 truncate">Rp {{ number_format($monthIncome, 0, ',', '.') }}</div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthIncome, 0, ',', '.') }}</p>
                 </div>
 
                 <!-- Month Expense -->
-                <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 border-t-4 border-red-500">
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Pengeluaran (Bulan Ini)</div>
+                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-red-500">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Pengeluaran (Bulan Ini)</div>
+                        <x-comparison-badge :comparison="$monthComparison['expense']" :good-when-up="false" />
+                    </div>
                     <div class="mt-2 text-lg sm:text-2xl font-bold text-gray-900 truncate">Rp {{ number_format($monthExpense, 0, ',', '.') }}</div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthExpense, 0, ',', '.') }}</p>
                 </div>
 
                 <!-- Month Balance -->
-                <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 border-t-4 {{ $monthBalance >= 0 ? 'border-blue-500' : 'border-orange-500' }}">
-                    <div class="text-xs sm:text-sm text-gray-600 font-medium">Saldo (Bulan Ini)</div>
+                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 {{ $monthBalance >= 0 ? 'border-blue-500' : 'border-orange-500' }}">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="text-xs sm:text-sm text-gray-600 font-medium">Saldo (Bulan Ini)</div>
+                        <x-comparison-badge :comparison="$monthComparison['balance']" />
+                    </div>
                     <div class="mt-2 text-lg sm:text-2xl font-bold {{ $monthBalance >= 0 ? 'text-green-600' : 'text-red-600' }} truncate">
                         {{ $monthBalance >= 0 ? '+' : '-' }} &nbsp;
                         Rp {{ number_format(abs($monthBalance), 0, ',', '.') }}
                     </div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Bulan lalu: Rp {{ number_format($previousMonthBalance, 0, ',', '.') }}</p>
                 </div>
 
-                <!-- Total Balance -->
-                <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 border-t-4 border-indigo-500">
+                <!-- Today Expense -->
+                <div class="bg-white rounded-xl shadow-sm p-4 sm:p-6 border-t-4 border-indigo-500">
                     <div class="text-xs sm:text-sm text-gray-600 font-medium">Pengeluaran Hari Ini</div>
                     <div class="mt-2 text-lg sm:text-2xl font-bold text-red-600 truncate">
                         {{ $todayTransactions >= 0 ? '-' : '+' }} &nbsp;
                         Rp {{ number_format(abs($todayTransactions), 0, ',', '.') }}
                     </div>
+                    <p class="mt-1 text-[11px] sm:text-xs text-gray-400">Akumulasi hari ini</p>
                 </div>
+            </div>
+
+            <!-- Cashflow Chart -->
+            <div id="grafik" class="bg-white rounded-xl shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900">Arus Kas</h3>
+                        <p class="mt-0.5 text-sm text-gray-500">{{ $periodLabel }} · perbandingan pemasukan dan pengeluaran</p>
+                    </div>
+
+                    <div class="inline-flex self-start rounded-xl bg-gray-100 p-1 sm:self-auto">
+                        @foreach (['week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun'] as $key => $label)
+                            <a href="{{ route('dashboard', ['period' => $key]) }}#grafik"
+                               class="rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $period === $key ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-800' }}">
+                                {{ $label }}
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                    <span class="inline-flex items-center gap-2 text-gray-600">
+                        <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                        Pemasukan
+                        <strong class="font-semibold text-emerald-600">Rp {{ number_format($periodSummary['income'], 0, ',', '.') }}</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-2 text-gray-600">
+                        <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+                        Pengeluaran
+                        <strong class="font-semibold text-rose-600">Rp {{ number_format($periodSummary['expense'], 0, ',', '.') }}</strong>
+                    </span>
+                </div>
+
+                @if ($periodSummary['income'] == 0 && $periodSummary['expense'] == 0)
+                    <div class="mt-6 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-10 text-center text-sm text-gray-500">
+                        Belum ada transaksi pada {{ strtolower($periodLabel) }}.
+                    </div>
+                @else
+                    <div class="relative mt-6">
+                        <div class="pointer-events-none absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between" aria-hidden="true">
+                            @for ($line = 0; $line < 5; $line++)
+                                <div class="border-t border-dashed border-gray-100"></div>
+                            @endfor
+                        </div>
+
+                        <div class="relative flex h-56 items-end gap-1 overflow-x-auto pb-1 sm:gap-2">
+                            @foreach ($chart['labels'] as $index => $label)
+                                @php
+                                    $incomeValue = $chart['income'][$index];
+                                    $expenseValue = $chart['expense'][$index];
+                                    $incomeHeight = $incomeValue > 0 ? max(4, round(($incomeValue / $chart['max']) * 190)) : 0;
+                                    $expenseHeight = $expenseValue > 0 ? max(4, round(($expenseValue / $chart['max']) * 190)) : 0;
+                                @endphp
+
+                                <div class="flex h-full min-w-[12px] flex-1 flex-col items-center justify-end gap-1.5"
+                                     title="{{ $chart['tooltips'][$index] }} — Pemasukan: Rp {{ number_format($incomeValue, 0, ',', '.') }} | Pengeluaran: Rp {{ number_format($expenseValue, 0, ',', '.') }}">
+                                    <div class="flex w-full flex-1 items-end justify-center gap-0.5 sm:gap-1">
+                                        <div class="w-full max-w-[8px] rounded-t bg-emerald-500/85 transition-all duration-300 hover:bg-emerald-500 sm:max-w-[10px]"
+                                             style="height: {{ $incomeHeight }}px"></div>
+                                        <div class="w-full max-w-[8px] rounded-t bg-rose-500/85 transition-all duration-300 hover:bg-rose-500 sm:max-w-[10px]"
+                                             style="height: {{ $expenseHeight }}px"></div>
+                                    </div>
+                                    <span class="h-4 text-[10px] font-medium text-gray-400">{{ $label }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <!-- Charts and Recent Transactions -->

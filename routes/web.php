@@ -21,6 +21,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // User Routes
     Route::resource('transactions', TransactionController::class);
+    Route::post('/transactions/{id}/restore', [TransactionController::class, 'restore'])
+        ->whereNumber('id')
+        ->name('transactions.restore');
     Route::resource('categories', CategoryController::class);
 
     // Reports
