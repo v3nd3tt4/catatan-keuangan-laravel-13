@@ -74,8 +74,8 @@ class ReportController extends Controller
         $transactions = Transaction::where('user_id', auth()->id())
             ->whereBetween('date', [$startDate->toDateString(), $endDate->toDateString()])
             ->with('category')
-            ->latest('date')
-            ->latest('id')
+            ->oldest('date')
+            ->oldest('id')
             ->get();
 
         $incomeTransactions = $transactions->where('type', 'income');

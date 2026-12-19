@@ -694,34 +694,41 @@
             </div>
         @endif
 
-        {{-- Daftar transaksi lengkap --}}
+        {{-- Daftar transaksi lengkap (format rekening koran) --}}
         <div class="section {{ $transactionCount <= 30 ? 'section-keep' : '' }}">
             <div class="section-head">
                 <div class="section-title">Daftar Transaksi Lengkap</div>
-                <div class="section-desc">Seluruh transaksi pada periode {{ $startDate->format('d M Y') }} &ndash; {{ $endDate->format('d M Y') }}</div>
+                <div class="section-desc">Seluruh transaksi pada periode {{ $startDate->format('d M Y') }} &ndash; {{ $endDate->format('d M Y') }}, diurutkan dari tanggal paling awal dengan saldo berjalan</div>
             </div>
 
-            <table class="data-table">
+            <table class="data-table statement-table">
                 <colgroup>
                     <col style="width: 4%;">
+                    <col style="width: 11%;">
+                    <col style="width: 17%;">
+                    <col style="width: 32%;">
                     <col style="width: 12%;">
-                    <col style="width: 18%;">
-                    <col style="width: 9%;">
-                    <col style="width: 38%;">
-                    <col style="width: 19%;">
+                    <col style="width: 12%;">
+                    <col style="width: 12%;">
                 </colgroup>
                 <thead>
                     <tr>
                         <th class="text-center">No</th>
                         <th>Tanggal</th>
                         <th>Kategori</th>
-                        <th>Tipe</th>
                         <th>Keterangan</th>
-                        <th class="text-right">Jumlah</th>
+                        <th class="text-right">Debit (Rp)</th>
+                        <th class="text-right">Kredit (Rp)</th>
+                        <th class="text-right">Saldo (Rp)</th>
                     </tr>
                 </thead>
                 <tbody>
+                    @php $runningBalance = 0; @endphp
                     @foreach ($transactions as $transaction)
+                        @php
+                            $isIncome = $transaction->type === 'income';
+                            $runningBalance += $isIncome ? (float) $transaction->amount : -(float) $transaction->amount;
+                        @endphp
                         <tr class="{{ $loop->even ? 'alt' : '' }}">
                             <td class="text-center">{{ $loop->iteration }}</td>
                             <td>{{ $transaction->date->format('d M Y') }}</td>
@@ -729,27 +736,24 @@
                                 <span class="cat-dot" style="color: {{ $transaction->category->color }};">&#9679;</span>
                                 {{ $transaction->category->name }}
                             </td>
-                            <td>
-                                <span class="badge {{ $transaction->type === 'income' ? 'badge-income' : 'badge-expense' }}">
-                                    {{ $transaction->type === 'income' ? 'Masuk' : 'Keluar' }}
-                                </span>
-                            </td>
                             <td>{{ $transaction->description ?: '-' }}</td>
-                            <td class="text-right {{ $transaction->type === 'income' ? 'text-income' : 'text-expense' }}">
-                                <strong>{{ $transaction->type === 'income' ? '+' : '-' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}</strong>
+                            <td class="text-right {{ $isIncome ? '' : 'text-expense' }}">
+                                {{ $isIncome ? '-' : number_format($transaction->amount, 0, ',', '.') }}
+                            </td>
+                            <td class="text-right {{ $isIncome ? 'text-income' : '' }}">
+                                {{ $isIncome ? number_format($transaction->amount, 0, ',', '.') : '-' }}
+                            </td>
+                            <td class="text-right {{ $runningBalance < 0 ? 'text-expense' : '' }}">
+                                <strong>{{ number_format($runningBalance, 0, ',', '.') }}</strong>
                             </td>
                         </tr>
                     @endforeach
                     <tr class="total-row">
-                        <td colspan="5" class="text-right">
-                            Total Pemasukan:
-                            <span class="text-income">Rp {{ number_format($totalIncome, 0, ',', '.') }}</span>
-                            &nbsp;|&nbsp;
-                            Total Pengeluaran:
-                            <span class="text-expense">Rp {{ number_format($totalExpense, 0, ',', '.') }}</span>
-                        </td>
+                        <td colspan="4" class="text-right">Total</td>
+                        <td class="text-right text-expense">{{ number_format($totalExpense, 0, ',', '.') }}</td>
+                        <td class="text-right text-income">{{ number_format($totalIncome, 0, ',', '.') }}</td>
                         <td class="text-right {{ $balance >= 0 ? 'text-income' : 'text-expense' }}">
-                            {{ $balance >= 0 ? '+' : '-' }} Rp {{ number_format(abs($balance), 0, ',', '.') }}
+                            {{ number_format($balance, 0, ',', '.') }}
                         </td>
                     </tr>
                 </tbody>
